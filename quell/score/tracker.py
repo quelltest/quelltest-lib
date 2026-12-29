@@ -33,16 +33,14 @@ def record_score(
         "label": label,
         "total_score": score.total_score,
         "percentage": score.percentage,
-        "total_mutants": score.total_mutants,
-        "killed_mutants": score.killed_mutants,
-        "survived_mutants": score.survived_mutants,
+        "total_requirements": sum(f.total_requirements for f in score.files),
+        "covered_requirements": sum(f.covered_requirements for f in score.files),
         "files": [
             {
                 "path": str(f.file_path),
                 "score": f.quell_score,
-                "total": f.total_mutants,
-                "killed": f.killed_mutants,
-                "survived": f.survived_mutants,
+                "total_requirements": f.total_requirements,
+                "covered_requirements": f.covered_requirements,
             }
             for f in score.files
         ],
